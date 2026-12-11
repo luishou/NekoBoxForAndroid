@@ -1,7 +1,7 @@
 # NekoBox for Android
 
 [![API](https://img.shields.io/badge/API-21%2B-brightgreen.svg?style=flat)](https://android-arsenal.com/api?level=21)
-[![Releases](https://img.shields.io/github/v/release/MatsuriDayo/NekoBoxForAndroid)](https://github.com/MatsuriDayo/NekoBoxForAndroid/releases)
+[![Releases](https://img.shields.io/github/v/release/luishou/NekoBoxForAndroid)](https://github.com/luishou/NekoBoxForAndroid/releases)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-orange.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 sing-box / universal proxy toolchain for Android.
@@ -10,14 +10,20 @@ sing-box / universal proxy toolchain for Android.
 
 ## 下载 / Downloads
 
-[![GitHub All Releases](https://img.shields.io/github/downloads/Matsuridayo/NekoBoxForAndroid/total?label=downloads-total&logo=github&style=flat-square)](https://github.com/Matsuridayo/NekoBoxForAndroid/releases)
+[![GitHub All Releases](https://img.shields.io/github/downloads/luishou/NekoBoxForAndroid/total?label=downloads-total&logo=github&style=flat-square)](https://github.com/luishou/NekoBoxForAndroid/releases)
 
-[GitHub Releases 下载](https://github.com/Matsuridayo/NekoBoxForAndroid/releases)
+[GitHub Releases 下载](https://github.com/luishou/NekoBoxForAndroid/releases)
 
 **Google Play 版本自 2024 年 5 月起已被第三方控制，为非开源版本，请不要下载。**
 
 **The Google Play version has been controlled by a third party since May 2024 and is a non-open
 source version. Please do not download it.**
+
+## Releases / 版本发布
+
+本仓库的 APK 构建产物发布在 [GitHub Releases](https://github.com/luishou/NekoBoxForAndroid/releases)。
+
+- **2.0.0** — 修复 REALITY 与 Xray-core 26.9.8+ 的 X25519MLKEM768 握手兼容问题（versionCode 235）
 
 ## 更新日志 & Telegram 发布频道 / Changelog & Telegram Channel
 
