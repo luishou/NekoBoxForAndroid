@@ -26,6 +26,7 @@ import io.nekohasekai.sagernet.fmt.wireguard.buildSingBoxOutboundWireguardBean
 import io.nekohasekai.sagernet.ktx.isIpAddress
 import io.nekohasekai.sagernet.ktx.mkPort
 import io.nekohasekai.sagernet.utils.PackageCache
+import io.nekohasekai.sagernet.utils.SmartRoute
 import moe.matsuri.nb4a.*
 import moe.matsuri.nb4a.SingBoxOptions.*
 import moe.matsuri.nb4a.plugin.Plugins
@@ -139,7 +140,7 @@ fun buildConfig(
     val directDNS = DataStore.directDns.split("\n")
         .mapNotNull { dns -> dns.trim().takeIf { it.isNotBlank() && !it.startsWith("#") } }
     val enableDnsRouting = DataStore.enableDnsRouting
-    val useFakeDns = DataStore.enableFakeDns && !forTest
+    val useFakeDns = DataStore.enableFakeDns && !forTest && !DataStore.smartRoute
     val needSniff = DataStore.trafficSniffing > 0
     val needSniffOverride = DataStore.trafficSniffing == 2
     val externalIndexMap = ArrayList<IndexEntity>()
@@ -479,6 +480,64 @@ fun buildConfig(
             tagMap[key] = buildChain(key, p)
         }
 
+        // simplified smart split routing
+        if (!forTest && DataStore.smartRoute) {
+            val smartRuleSets = mutableListOf<RuleSet>()
+
+            if (DataStore.bypassLanInCore) {
+                route.rules.add(Rule_DefaultOptions().apply {
+                    outbound = TAG_BYPASS
+                    ip_is_private = true
+                })
+            }
+
+            val proxyDomains = SmartRoute.parseDomains(DataStore.customProxyDomains)
+            if (proxyDomains.isNotEmpty()) {
+                route.rules.add(Rule_DefaultOptions().apply {
+                    makeSingBoxRule(proxyDomains, false)
+                    outbound = TAG_PROXY
+                })
+                generateRuleSet(proxyDomains, smartRuleSets)
+                userDNSRuleList.add(DNSRule_DefaultOptions().apply {
+                    makeSingBoxRule(proxyDomains)
+                    server = if (useFakeDns) "dns-fake" else "dns-remote"
+                })
+            }
+
+            val directDomains = SmartRoute.parseDomains(DataStore.customDirectDomains)
+            if (directDomains.isNotEmpty()) {
+                route.rules.add(Rule_DefaultOptions().apply {
+                    makeSingBoxRule(directDomains, false)
+                    outbound = TAG_BYPASS
+                })
+                generateRuleSet(directDomains, smartRuleSets)
+                userDNSRuleList.add(DNSRule_DefaultOptions().apply {
+                    makeSingBoxRule(directDomains)
+                    server = "dns-direct"
+                })
+            }
+
+            if (DataStore.bypassMainland) {
+                route.rules.add(Rule_DefaultOptions().apply {
+                    makeSingBoxRule(listOf("geosite:cn"), false)
+                    outbound = TAG_BYPASS
+                })
+                generateRuleSet(listOf("geosite:cn"), smartRuleSets)
+                userDNSRuleList.add(DNSRule_DefaultOptions().apply {
+                    makeSingBoxRule(listOf("geosite:cn"))
+                    server = "dns-direct"
+                })
+
+                route.rules.add(Rule_DefaultOptions().apply {
+                    makeSingBoxRule(listOf("geoip:cn"), true)
+                    outbound = TAG_BYPASS
+                })
+                generateRuleSet(listOf("geoip:cn"), smartRuleSets)
+            }
+
+            route.rule_set?.addAll(smartRuleSets)
+        }
+
         // apply user rules
         for (rule in extraRules) {
             if (rule.packages.isNotEmpty()) {
@@ -694,7 +753,7 @@ fun buildConfig(
                 port = listOf(53)
                 action = "hijack-dns"
             })
-            if (DataStore.bypassLanInCore) {
+            if (DataStore.bypassLanInCore && !DataStore.smartRoute) {
                 route.rules.add(Rule_DefaultOptions().apply {
                     outbound = TAG_BYPASS
                     ip_is_private = true

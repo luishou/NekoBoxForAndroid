@@ -388,3 +388,6 @@ ai.x.grok
 com.google.android.apps.weather
 com.metrolist.music
 com.google.android.apps.youtube.creator
+com.anthropic.claude
+ai.perplexity.app.android
+com.google.android.apps.bard

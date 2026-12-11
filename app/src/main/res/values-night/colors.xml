@@ -2,4 +2,9 @@
 <resources>
     <color name="fab_color_progress">@color/material_light_white</color>
     <color name="preference_simple_menu_background">#303030</color>
+
+    <color name="app_category_must_proxy">#F48FB1</color>
+    <color name="app_category_foreign_store">#90CAF9</color>
+    <color name="app_category_direct">#A5D6A7</color>
+    <color name="app_category_domestic_store">#BCAAA4</color>
 </resources>

@@ -1,0 +1,7 @@
+# App stores treated as foreign: apps installed from them are recommended for proxy.
+com.android.vending
+com.aurora.store
+com.apkpure.aegon
+cm.aptoide.pt
+org.fdroid.fdroid
+com.amazon.venezia

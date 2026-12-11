@@ -290,4 +290,9 @@
 
     <color name="preference_simple_menu_background">#FAFAFA</color>
 
+    <color name="app_category_must_proxy">#C2185B</color>
+    <color name="app_category_foreign_store">#1565C0</color>
+    <color name="app_category_direct">#2E7D32</color>
+    <color name="app_category_domestic_store">#6D4C41</color>
+
 </resources>

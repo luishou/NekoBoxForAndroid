@@ -199,6 +199,18 @@ abstract class BoxInstance(
             }
         }
 
+        // Smart routing references geosite/geoip rule sets. The core extracts
+        // them asynchronously in this process on first start; give it a moment
+        // so the first connection does not fail with a missing geosite.db.
+        if (DataStore.smartRoute && DataStore.bypassMainland) {
+            val geoDir = SagerNet.application.externalAssets
+            val geoFiles = arrayOf(File(geoDir, "geosite.db"), File(geoDir, "geoip.db"))
+            val deadline = SystemClock.elapsedRealtime() + 3000L
+            while (geoFiles.any { !it.exists() } && SystemClock.elapsedRealtime() < deadline) {
+                SystemClock.sleep(50L)
+            }
+        }
+
         box.start()
     }
 

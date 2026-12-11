@@ -246,4 +246,18 @@
             app:key="showBottomBar"
             app:title="@string/show_bottom_bar" />
     </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/diagnostics">
+
+        <Preference
+            app:icon="@drawable/ic_baseline_bug_report_24"
+            app:key="openLogcat"
+            app:title="@string/menu_log" />
+
+        <Preference
+            app:icon="@drawable/baseline_construction_24"
+            app:key="openTools"
+            app:title="@string/menu_tools" />
+
+    </PreferenceCategory>
 </PreferenceScreen>

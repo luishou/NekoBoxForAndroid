@@ -19,6 +19,7 @@ import io.nekohasekai.sagernet.ktx.parsePort
 import io.nekohasekai.sagernet.ktx.string
 import io.nekohasekai.sagernet.ktx.stringToInt
 import io.nekohasekai.sagernet.ktx.stringToIntIfExists
+import io.nekohasekai.sagernet.utils.SmartRoute
 import moe.matsuri.nb4a.TempDatabase
 
 object DataStore : OnPreferenceDataStoreChangeListener {
@@ -107,6 +108,12 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     var bypassLan by configurationStore.boolean(Key.BYPASS_LAN)
     var bypassLanInCore by configurationStore.boolean(Key.BYPASS_LAN_IN_CORE)
 
+    var smartRoute by configurationStore.boolean(Key.SMART_ROUTE) { true }
+    var bypassMainland by configurationStore.boolean(Key.BYPASS_MAINLAND) { true }
+    var customDirectDomains by configurationStore.string(Key.CUSTOM_DIRECT_DOMAINS) { "" }
+    var customProxyDomains by configurationStore.string(Key.CUSTOM_PROXY_DOMAINS) { "" }
+    var smartRouteInitialized by configurationStore.boolean(Key.SMART_ROUTE_INITIALIZED)
+
     var allowAccess by configurationStore.boolean(Key.ALLOW_ACCESS)
     var speedInterval by configurationStore.stringToInt(Key.SPEED_INTERVAL)
     var showGroupInNotification by configurationStore.boolean("showGroupInNotification")
@@ -133,6 +140,25 @@ object DataStore : OnPreferenceDataStoreChangeListener {
         if (configurationStore.getString(Key.MIXED_PORT) == null) {
             mixedPort = mixedPort
         }
+    }
+
+    /**
+     * One-time migration for the simplified split-routing defaults.
+     */
+    fun initSmartRoute() {
+        if (smartRouteInitialized) return
+        smartRoute = true
+        bypassMainland = true
+        bypassLan = true
+        bypassLanInCore = true
+        enableFakeDns = false
+        enableDnsRouting = true
+        if (trafficSniffing == 0) trafficSniffing = 1
+        if (customDirectDomains.isBlank()) {
+            customDirectDomains = SmartRoute.defaultDirectDomains.joinToString("\n")
+        }
+        // Mark as done only after all writes succeeded.
+        smartRouteInitialized = true
     }
 
 

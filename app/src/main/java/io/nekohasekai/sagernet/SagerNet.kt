@@ -58,6 +58,7 @@ class SagerNet : Application(),
 
         if (isMainProcess || isBgProcess) {
             externalAssets.mkdirs()
+            DataStore.initSmartRoute()
             Seq.setContext(this)
             Libcore.initCore(
                 process,

@@ -76,7 +76,9 @@ class MainActivity : ThemedActivity(),
         navigation.setNavigationItemSelectedListener(this)
 
         if (savedInstanceState == null) {
-            displayFragmentWithId(R.id.nav_configuration)
+            if (!handleOpenExtra(intent)) {
+                displayFragmentWithId(R.id.nav_configuration)
+            }
         }
         onBackPressedDispatcher.addCallback {
             if (supportFragmentManager.findFragmentById(R.id.fragment_holder) is ConfigurationFragment) {
@@ -127,14 +129,14 @@ class MainActivity : ThemedActivity(),
     }
 
     fun refreshNavMenu(clashApi: Boolean) {
-        if (::navigation.isInitialized) {
-            navigation.menu.findItem(R.id.nav_traffic)?.isVisible = clashApi
-            navigation.menu.findItem(R.id.nav_tuiguang)?.isVisible = !isPlay
-        }
+        // Dashboard and promotion entries are hidden in the simplified build.
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        setIntent(intent)
+
+        handleOpenExtra(intent)
 
         val uri = intent.data ?: return
 
@@ -145,6 +147,19 @@ class MainActivity : ThemedActivity(),
                 importProfile(uri)
             }
         }
+    }
+
+    /**
+     * Opens one of the pages hidden from the simplified drawer.
+     * Returns false when the intent carries no such request.
+     */
+    private fun handleOpenExtra(intent: Intent?): Boolean {
+        when (intent?.getStringExtra(EXTRA_OPEN)) {
+            OPEN_LOGCAT -> displayFragment(LogcatFragment())
+            OPEN_TOOLS -> displayFragment(ToolsFragment())
+            else -> return false
+        }
+        return true
     }
 
     fun urlTest(): Int {
@@ -335,21 +350,9 @@ class MainActivity : ThemedActivity(),
             }
 
             R.id.nav_group -> displayFragment(GroupFragment())
-            R.id.nav_route -> displayFragment(RouteFragment())
+            R.id.nav_route -> displayFragment(SmartRouteFragment())
             R.id.nav_settings -> displayFragment(SettingsFragment())
-            R.id.nav_traffic -> displayFragment(WebviewFragment())
-            R.id.nav_tools -> displayFragment(ToolsFragment())
-            R.id.nav_logcat -> displayFragment(LogcatFragment())
-            R.id.nav_faq -> {
-                launchCustomTab("https://matsuridayo.github.io/")
-                return false
-            }
-
             R.id.nav_about -> displayFragment(AboutFragment())
-            R.id.nav_tuiguang -> {
-                launchCustomTab("https://neko-box.pages.dev/喵")
-                return false
-            }
 
             else -> return false
         }
@@ -475,6 +478,12 @@ class MainActivity : ThemedActivity(),
         val fragment =
             supportFragmentManager.findFragmentById(R.id.fragment_holder) as? ToolbarFragment
         return fragment != null && fragment.onKeyDown(keyCode, event)
+    }
+
+    companion object {
+        const val EXTRA_OPEN = "io.nekohasekai.sagernet.extra.OPEN"
+        const val OPEN_LOGCAT = "logcat"
+        const val OPEN_TOOLS = "tools"
     }
 
 }

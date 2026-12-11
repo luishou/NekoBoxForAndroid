@@ -1,0 +1,131 @@
+# Domestic (mainland China) apps. These are kept direct even when they were
+# installed from Google Play or another foreign store.
+# Only add packages that are definitely served from mainland China.
+
+# Tencent
+com.tencent.mm
+com.tencent.mobileqq
+com.tencent.tim
+com.tencent.wework
+com.tencent.wemeet.app
+com.tencent.qqlive
+com.tencent.qqmusic
+com.tencent.karaoke
+com.tencent.news
+com.tencent.mtt
+com.tencent.weishi
+com.tencent.weread
+com.tencent.androidqqmail
+com.tencent.qqreader
+com.tencent.qqsports
+com.tencent.qqpimsecure
+com.tencent.tmgp.sgame
+com.tencent.tmgp.pubgmhd
+com.tencent.jkchess
+com.tencent.lolm
+
+# Alibaba
+com.eg.android.AlipayGphone
+com.taobao.taobao
+com.tmall.wireless
+com.taobao.idlefish
+com.taobao.litetao
+com.taobao.qianniu
+com.alibaba.android.rimet
+com.alibaba.wireless
+com.youku.phone
+com.aliyun.tongyi
+
+# ByteDance
+com.ss.android.ugc.aweme
+com.ss.android.ugc.aweme.lite
+com.ss.android.article.news
+com.ss.android.article.video
+com.ss.android.ugc.live
+com.ss.android.article.lite
+com.ss.android.auto
+com.dragon.read
+com.lemon.lv
+
+# Baidu
+com.baidu.searchbox
+com.baidu.searchbox.lite
+com.baidu.BaiduMap
+com.baidu.netdisk
+com.baidu.tieba
+com.baidu.homework
+com.baidu.browser.apps
+
+# Social and content
+com.xingin.xhs
+com.sina.weibo
+com.sina.news
+com.zhihu.android
+com.douban.frodo
+tv.danmaku.bili
+com.smile.gifmaker
+com.kuaishou.nebula
+com.qiyi.video
+com.qiyi.video.lite
+com.hunantv.imgo.activity
+com.sohu.sohuvideo
+com.netease.cloudmusic
+com.netease.newsreader.activity
+com.netease.mail
+cn.kuwo.player
+com.kugou.android
+com.ximalaya.ting.android
+com.duokan.reader
+com.qidian.QDReader
+com.zhangyue.read
+com.ireader
+
+# Shopping and local services
+com.jingdong.app.mall
+com.jd.jrapp
+com.sankuai.meituan
+com.sankuai.meituan.takeoutnew
+com.dianping.v1
+me.ele
+com.xunmeng.pinduoduo
+com.achievo.vipshop
+com.suning.mobile.ebuy
+com.kaola
+com.lianjia.beike
+com.anjuke.android.app
+com.gotokeep.keep
+com.duowan.kiwi
+
+# Travel, maps and government
+ctrip.android.view
+com.MobileTicket
+com.sdu.didi.psnger
+com.sdu.didi.gsui
+com.autonavi.minimap
+com.tencent.map
+com.tmri.app.main
+cn.gov.tax
+com.qunar
+com.taobao.trip
+com.elong.android
+com.tuniu.app
+
+# Finance and telecom
+com.icbc
+com.chinamworld.main
+com.chinamworld.bocmbci
+com.bankcomm.Bankcomm
+com.cmbchina.ccd.pluto.cmbActivity
+com.cmbchina.pb
+com.unionpay
+com.ecitic.bank.mobile
+com.cib.cibmb
+com.spdbccc.app
+com.greenpoint.android.mc10086.activity
+com.sinovatech.unicom.ui
+com.ct.client
+
+# Office and tools
+cn.wps.moffice_eng
+com.tencent.qqpim
+com.qihoo360.mobilesafe

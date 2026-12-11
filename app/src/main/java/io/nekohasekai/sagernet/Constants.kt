@@ -36,6 +36,12 @@ object Key {
     const val BYPASS_LAN = "bypassLan"
     const val BYPASS_LAN_IN_CORE = "bypassLanInCore"
 
+    const val SMART_ROUTE = "smartRoute"
+    const val BYPASS_MAINLAND = "bypassMainland"
+    const val CUSTOM_DIRECT_DOMAINS = "customDirectDomains"
+    const val CUSTOM_PROXY_DOMAINS = "customProxyDomains"
+    const val SMART_ROUTE_INITIALIZED = "smartRouteInitialized"
+
     const val MIXED_PORT = "mixedPort"
     const val ALLOW_ACCESS = "allowAccess"
     const val SPEED_INTERVAL = "speedInterval"

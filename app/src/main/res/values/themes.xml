@@ -132,6 +132,16 @@
         <item name="rippleColor">@color/chip_ripple_color</item>
     </style>
 
+    <style name="Widget.MaterialComponents.Chip.Filter.SagerNet" parent="Widget.MaterialComponents.Chip.Filter">
+        <item name="textStartPadding">12dp</item>
+        <item name="textEndPadding">12dp</item>
+        <item name="chipMinHeight">32dp</item>
+        <item name="chipBackgroundColor">@color/chip_background</item>
+        <item name="android:textColor">@color/chip_text_color</item>
+        <item name="rippleColor">@color/chip_ripple_color</item>
+        <item name="checkedIconVisible">false</item>
+    </style>
+
     <style name="Theme.SagerNet.Pink_SSR">
         <item name="colorPrimary">@color/color_pink_ssr</item>
         <item name="colorPrimaryDark">@color/color_pink_ssr</item>

@@ -1,0 +1,14 @@
+# App stores treated as domestic: apps installed from them stay direct.
+com.tencent.android.qqdownloader
+com.huawei.appmarket
+com.xiaomi.market
+com.oppo.market
+com.heytap.market
+com.bbk.appstore
+com.baidu.appsearch
+com.qihoo.appstore
+com.wandoujia.phoenix2
+com.coolapk.market
+com.taobao.appcenter
+com.meizu.mstore
+com.lenovo.leos.appstore

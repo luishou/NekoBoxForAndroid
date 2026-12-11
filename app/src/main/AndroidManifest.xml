@@ -247,6 +247,12 @@
             android:launchMode="singleTask"
             android:parentActivityName=".ui.MainActivity" />
         <activity
+            android:name="io.nekohasekai.sagernet.ui.AdvancedSettingsActivity"
+            android:configChanges="uiMode"
+            android:exported="false"
+            android:label="@string/advanced_settings"
+            android:parentActivityName=".ui.MainActivity" />
+        <activity
             android:name="io.nekohasekai.sagernet.ui.ScannerActivity"
             android:configChanges="uiMode"
             android:excludeFromRecents="true"

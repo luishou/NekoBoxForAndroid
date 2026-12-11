@@ -174,14 +174,54 @@
     <string name="tcp_keep_alive_interval">TCP keep active packet delivery interval</string>
     <string name="proxied_apps">Apps VPN mode</string>
     <string name="proxied_apps_summary">Configure VPN mode for selected apps</string>
+    <string name="menu_smart_route">Routing</string>
+    <string name="smart_route">Smart routing</string>
+    <string name="smart_route_summary">Direct for China, proxy for the rest</string>
+    <string name="smart_route_enabled">Enable smart routing</string>
+    <string name="smart_route_enabled_summary">Automatically handle LAN, mainland China and custom domains; turn off to use advanced rules</string>
+    <string name="smart_route_bypass_mainland">Bypass mainland China</string>
+    <string name="smart_route_bypass_mainland_summary">Direct for geosite:cn and geoip:cn</string>
+    <string name="smart_route_bypass_lan">Bypass LAN</string>
+    <string name="smart_route_bypass_lan_summary">Direct for LAN and private addresses</string>
+    <string name="smart_route_custom">Custom domains</string>
+    <string name="smart_route_custom_direct">Custom direct domains</string>
+    <string name="smart_route_custom_direct_summary">One per line; supports full:, keyword: and geosite:</string>
+    <string name="smart_route_custom_proxy">Force-proxy domains</string>
+    <string name="smart_route_custom_proxy_summary">Takes priority over direct rules</string>
+    <string name="smart_route_apps">Apps and advanced</string>
+    <string name="smart_route_proxy_apps">Per-app proxy</string>
+    <string name="smart_route_proxy_apps_summary">Only selected apps use the VPN; turn it off to apply routing to all apps</string>
+    <string name="smart_route_advanced_rules">Advanced rules</string>
+    <string name="smart_route_advanced_rules_summary">Edit raw routing rules manually; usually not needed</string>
+    <string name="smart_route_domain_count">%1$d domains</string>
+    <string name="smart_route_domain_empty">Not set</string>
+    <string name="advanced">Advanced</string>
+    <string name="advanced_settings">Advanced settings</string>
+    <string name="diagnostics">Diagnostics</string>
+    <string name="diagnostics_summary">Hidden pages from the simplified build</string>
+    <string name="advanced_settings_summary">Compatibility and troubleshooting</string>
     <string name="on">On</string>
     <string name="off">Off</string>
-    <string name="search_apps">Search…</string>
+    <string name="search_apps">Search apps or packages</string>
     <string name="scanning">Scanning…</string>
     <string name="invert_selections">Invert selections</string>
     <string name="clear_selections">Clear selections</string>
     <string name="bypass_apps">Bypass</string>
     <string name="show_system_apps">Show system apps</string>
+    <string name="app_mode_all">All apps</string>
+    <string name="app_mode_selected">Selected</string>
+    <string name="app_mode_bypass">Bypass selected</string>
+    <string name="app_mode_all_hint">All apps use the proxy</string>
+    <string name="app_mode_selected_hint">Only selected apps use the proxy</string>
+    <string name="app_mode_bypass_hint">Selected apps bypass the proxy</string>
+    <string name="app_summary">Proxied %1$d · Recommended %2$d</string>
+    <string name="app_summary_bypass">Bypassed %1$d · Recommended %2$d</string>
+    <string name="app_filter_all">All</string>
+    <string name="app_filter_proxied">Proxied</string>
+    <string name="app_filter_bypassed">Bypassed</string>
+    <string name="app_filter_recommended">Recommended</string>
+    <string name="app_filter_foreign_store">Foreign store</string>
+    <string name="app_filter_direct">China direct</string>
     <string name="auto_connect">Auto Connect</string>
     <string name="auto_connect_summary">Enable proxy on startup/app update if it was running before</string>
     <string name="direct_boot_aware">Allow Toggling in Lock Screen</string>
@@ -550,9 +590,27 @@
     <string name="sniff_routing">Sniff result for routing</string>
     <string name="sniff_override">Sniff result for destination</string>
     <string name="resolve_server">Resolve the server address according to the IPv6 policy</string>
-    <string name="auto_select_proxy_apps">Auto select proxy apps</string>
-    <string name="auto_select_proxy_apps_message">Auto select proxy apps, this will clear your
-        current selection.</string>
+    <string name="auto_select_proxy_apps">Smart select</string>
+    <string name="auto_select_proxy_apps_message">Choose how to build the selection. This will
+        replace your current selection.</string>
+    <string name="smart_select_recommended">Smart recommendation (must-proxy + foreign stores)</string>
+    <string name="smart_select_must_only">Must-proxy list only (conservative)</string>
+    <string name="smart_select_recommended_option">Recommended</string>
+    <string name="smart_select_must_only_option">Must-proxy only</string>
+    <string name="smart_select_recommended_desc">Must-proxy apps plus apps installed from foreign
+        stores (%1$d apps)</string>
+    <string name="smart_select_must_only_desc">Only apps that clearly need the proxy, such as X
+        and ChatGPT (%1$d apps)</string>
+    <string name="smart_select_apply">Apply</string>
+    <string name="smart_select_bypass_note">Bypass mode is active, so the selection is
+        inverted.</string>
+    <string name="smart_select_summary_applied">Updated per-app settings for %1$d apps</string>
+    <string name="smart_select_summary">Selected %1$d apps needing proxy (must-proxy: %2$d,
+        foreign store: %3$d)</string>
+    <string name="app_category_must_proxy">proxy recommended</string>
+    <string name="app_category_foreign_store">foreign store</string>
+    <string name="app_category_direct">direct (China)</string>
+    <string name="app_category_domestic_store">China store</string>
     <string name="enable_ech">Enable ECH</string>
     <string name="enable_ech_sum">Enable Encrypted Client Hello</string>
     <string name="ech_settings">ECH Settings</string>

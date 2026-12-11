@@ -41,6 +41,21 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         DataStore.initGlobal()
         addPreferencesFromResource(R.xml.global_preferences)
 
+        findPreference<Preference>("openLogcat")?.setOnPreferenceClickListener {
+            startActivity(
+                Intent(requireContext(), MainActivity::class.java)
+                    .putExtra(MainActivity.EXTRA_OPEN, MainActivity.OPEN_LOGCAT)
+            )
+            true
+        }
+        findPreference<Preference>("openTools")?.setOnPreferenceClickListener {
+            startActivity(
+                Intent(requireContext(), MainActivity::class.java)
+                    .putExtra(MainActivity.EXTRA_OPEN, MainActivity.OPEN_TOOLS)
+            )
+            true
+        }
+
         val appTheme = findPreference<ColorPickerPreference>(Key.APP_THEME)!!
         appTheme.setOnPreferenceChangeListener { _, newTheme ->
             if (DataStore.serviceState.started) {
